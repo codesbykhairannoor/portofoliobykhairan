@@ -21,6 +21,7 @@ interface PortfolioItem {
   live_url?: string;
   logo?: string;
   metric_key?: string;
+  registries?: { label: string; url: string }[];
 }
 
 interface Skill {
@@ -96,7 +97,7 @@ const TRANSLATIONS = {
     open_source: "Open Source Packages",
     research: "Research & Publications",
     telemetry_live: "Live Registry Telemetry",
-    telemetry_downloads: "Package Downloads (NPM & PyPI)",
+    telemetry_downloads: "Package Downloads (NPM, PyPI & Crates.io)",
     telemetry_weekly: "Downloads This Week",
     telemetry_clones: "Git Clones (892+ Uniques)",
     downloads_badge: "downloads",
@@ -168,7 +169,7 @@ const TRANSLATIONS = {
     open_source: "Paket Open Source",
     research: "Riset & Publikasi",
     telemetry_live: "Telemetri Registri Langsung",
-    telemetry_downloads: "Unduhan Paket (NPM & PyPI)",
+    telemetry_downloads: "Unduhan Paket (NPM, PyPI & Crates.io)",
     telemetry_weekly: "Unduhan Minggu Ini",
     telemetry_clones: "Git Clones (892+ Pengkloning Unik)",
     downloads_badge: "unduhan",
@@ -220,10 +221,10 @@ export default function Home() {
     >;
   }>({
     summary: {
-      totalDownloads: 4290,
-      weeklyDownloads: 2201,
-      todayDownloads: 176,
-      yesterdayDownloads: 143,
+      totalDownloads: 5656,
+      weeklyDownloads: 3588,
+      todayDownloads: 408,
+      yesterdayDownloads: 147,
       totalClones: 2486,
       totalUniqueClones: 942,
       todayClones: 58,
@@ -236,6 +237,9 @@ export default function Home() {
       "dualtrust": { weekly: 743, total: 785, dailyDownloads: 6, yesterdayDownloads: 12, clones: 835, uniques: 315, dailyClones: 6, yesterdayClones: 12, dailyUniques: 3 },
       "corvin": { weekly: 888, total: 888, dailyDownloads: 103, yesterdayDownloads: 75, clones: 191, uniques: 101, dailyClones: 33, yesterdayClones: 43, dailyUniques: 19 },
       "capybala": { weekly: 324, total: 324, dailyDownloads: 3, yesterdayDownloads: 15, clones: 893, uniques: 292, dailyClones: 11, yesterdayClones: 48, dailyUniques: 7 },
+      "codechisel": { weekly: 53, total: 79, dailyDownloads: 53, yesterdayDownloads: 0, clones: 0, uniques: 0, dailyClones: 0, yesterdayClones: 0, dailyUniques: 0 },
+      "driftanchor": { weekly: 52, total: 60, dailyDownloads: 52, yesterdayDownloads: 0, clones: 0, uniques: 0, dailyClones: 0, yesterdayClones: 0, dailyUniques: 0 },
+      "handlemyfile": { weekly: 179, total: 1227, dailyDownloads: 127, yesterdayDownloads: 4, clones: 0, uniques: 0, dailyClones: 0, yesterdayClones: 0, dailyUniques: 0 },
     }
   });
 
@@ -752,7 +756,7 @@ export default function Home() {
           <p className="text-[var(--text-muted)] text-[10px] md:text-sm mt-2 max-w-md leading-relaxed">{TRANSLATIONS[lang].vault_desc}</p>
 
           {/* Live Registry Telemetry Badge */}
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-2.5 rounded-full glass-panel border border-teal-500/20 text-xs text-[var(--text-secondary)] shadow-sm animate-fade-in">
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3.5 sm:px-5 py-2.5 rounded-2xl sm:rounded-full glass-panel border border-teal-500/20 text-[11px] sm:text-xs text-[var(--text-secondary)] shadow-sm animate-fade-in max-w-full">
             <span className="flex items-center gap-1.5 font-bold text-teal-600 dark:text-[var(--neon-cyan)]">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               {TRANSLATIONS[lang].telemetry_live}
@@ -848,7 +852,7 @@ export default function Home() {
 
         {/* Tab 1 & Tab 2: Filterable Design and Code Grids */}
         {activeTab !== "skills" && (
-          <div className="min-h-[120vh] w-full" style={{ overflowAnchor: 'none' }}>
+          <div className="min-h-[60vh] md:min-h-[100vh] w-full" style={{ overflowAnchor: 'none' }}>
             {filteredItems.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredItems.map((item, i) => {
@@ -859,8 +863,9 @@ export default function Home() {
                   const isExternal = itemLink.startsWith("http");
                   const pkgStat = item.metric_key ? metrics.packages?.[item.metric_key] : undefined;
                   const isResearch = item.logo?.includes("researchsquare") || item.logo?.includes("doi.svg") || item.link?.includes("doi.org") || item.logo?.includes("rs-icon") || item.image?.includes("logo-rs");
-                  const isNPM = item.logo?.includes("npm") || item.link?.includes("npmjs.com") || item.image?.includes("npm");
-                  const isPyPI = item.logo?.includes("pypi") || item.link?.includes("pypi.org") || item.image?.includes("pypi");
+                  const isMultiRegistry = Boolean(item.registries && item.registries.length > 0);
+                  const isNPM = !isMultiRegistry && (item.logo?.includes("npm") || item.link?.includes("npmjs.com") || item.image?.includes("npm"));
+                  const isPyPI = !isMultiRegistry && (item.logo?.includes("pypi") || item.link?.includes("pypi.org") || item.image?.includes("pypi"));
 
                   return (
                     <div
@@ -899,46 +904,8 @@ export default function Home() {
                             />
                           </div>
                         )}
-
-                        {/* Top-Left: Brand / Registry Logo Badge */}
-                        {item.logo && (
-                          <div className="badge-dark absolute top-3 left-3 z-30 flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-[#030712]/90 border border-white/20 backdrop-blur-md shadow-lg pointer-events-none">
-                            <div className="w-5 h-5 rounded-md overflow-hidden relative flex-shrink-0 flex items-center justify-center bg-white/10 p-0.5">
-                              <Image
-                                src={item.logo}
-                                alt={`${title} logo`}
-                                width={20}
-                                height={20}
-                                className="w-full h-full object-contain"
-                              />
-                            </div>
-                            <span className="text-[11px] font-extrabold !text-white tracking-wide truncate max-w-[125px]">
-                              {isResearch ? "Research Square" : isNPM ? "NPM Registry" : isPyPI ? "PyPI Registry" : title.split(" - ")[0]}
-                            </span>
-                          </div>
-                        )}
-
-                        {/* Floating Direct Visit Badge */}
-                        {item.live_url && (
-                          <a
-                            href={item.live_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="badge-dark absolute top-3 right-3 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/95 hover:bg-black border border-emerald-400/80 hover:border-emerald-300 text-white hover:text-white text-[11px] font-bold backdrop-blur-md shadow-lg transition-all hover:scale-105 hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] cursor-pointer"
-                            title={`${title}`}
-                          >
-                            <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse flex-shrink-0"></span>
-                            <span className="!text-white font-bold text-xs">
-                              {isResearch ? TRANSLATIONS[lang].view_paper : (isNPM || isPyPI) ? TRANSLATIONS[lang].view_package : TRANSLATIONS[lang].visit_website}
-                            </span>
-                            <svg className="w-3.5 h-3.5 ml-0.5 !text-white flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                          </a>
-                        )}
                       </div>
-                      <div className="p-5 md:p-8 flex flex-col flex-grow">
+                      <div className="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
                         <h3 className="text-base md:text-lg font-bold text-[var(--text-primary)] mb-2 hover:text-[var(--neon-cyan)] transition-colors line-clamp-2 leading-snug">{title}</h3>
 
                         {/* Telemetry Highlight Pill on Open-Source Card with Daily Growth */}
@@ -997,6 +964,27 @@ export default function Home() {
                           {cleanDesc}
                         </p>
 
+                        {/* Multi-Registry Quick Links (GitHub, NPM, PyPI, Crates.io) */}
+                        {item.registries && item.registries.length > 0 && (
+                          <div className="relative z-30 flex flex-wrap gap-1.5 mt-3 mb-2">
+                            {item.registries.map((reg) => (
+                              <a
+                                key={reg.url}
+                                href={reg.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 dark:text-teal-300 bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/25 px-2 py-0.5 rounded-md transition-colors"
+                              >
+                                {reg.label}
+                                <svg className="w-2.5 h-2.5 opacity-75" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                              </a>
+                            ))}
+                          </div>
+                        )}
+
                         {/* Rendering explicit tags on grid items */}
                         {tags.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
@@ -1033,7 +1021,7 @@ export default function Home() {
                               className="inline-flex items-center gap-1.5 text-[11px] md:text-xs font-bold text-slate-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-[#50FFD9] transition-colors py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 hover:border-teal-500/30"
                               title={`${title}`}
                             >
-                              <span>{isResearch ? TRANSLATIONS[lang].view_paper : (isNPM || isPyPI) ? TRANSLATIONS[lang].view_package : TRANSLATIONS[lang].visit_website}</span>
+                              <span>{isResearch ? TRANSLATIONS[lang].view_paper : (isMultiRegistry || isNPM || isPyPI) ? TRANSLATIONS[lang].view_package : TRANSLATIONS[lang].visit_website}</span>
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                               </svg>

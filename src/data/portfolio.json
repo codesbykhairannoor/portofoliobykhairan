@@ -476,6 +476,70 @@
       "logo": "/projects/logos/pypi.svg",
       "live_url": "https://pypi.org/project/corvin/",
       "metric_key": "corvin"
+    },
+    {
+      "title": "CodeChisel (Rust • NPM • PyPI • MCP)",
+      "title_en": "CodeChisel (Rust • NPM • PyPI • MCP)",
+      "title_id": "CodeChisel (Rust • NPM • PyPI • MCP)",
+      "description": "Single-pass AST firewall, context distiller, SQLite FTS5 symbol index, and persistent session memory for AI coding agents across Rust, CLI, MCP, NPM, and PyPI.Tech Stack:Rust, Tree-Sitter, MCP, SQLite FTS5, Node.js, Python.",
+      "description_en": "Single-pass AST firewall, context distiller, SQLite FTS5 symbol index, and persistent session memory for AI coding agents across Rust, CLI, MCP, NPM, and PyPI.Tech Stack:Rust, Tree-Sitter, MCP, SQLite FTS5, Node.js, Python.",
+      "description_id": "Firewall AST single-pass, context distiller, indeks simbol SQLite FTS5, dan memori sesi persisten untuk agen AI coding di Rust, CLI, MCP, NPM, dan PyPI.Tech Stack:Rust, Tree-Sitter, MCP, SQLite FTS5, Node.js, Python.",
+      "link": "https://github.com/codesbykhairannoor/codechisel",
+      "slug": "codechisel-pkg",
+      "image": "/projects/logos/rust.svg",
+      "logo": "/projects/logos/rust.svg",
+      "live_url": "https://github.com/codesbykhairannoor/codechisel",
+      "metric_key": "codechisel",
+      "registries": [
+        { "label": "GitHub", "url": "https://github.com/codesbykhairannoor/codechisel" },
+        { "label": "NPM", "url": "https://www.npmjs.com/package/codechisel" },
+        { "label": "PyPI", "url": "https://pypi.org/project/codechisel/" },
+        { "label": "core", "url": "https://crates.io/crates/codechisel-core" },
+        { "label": "index", "url": "https://crates.io/crates/codechisel-index" },
+        { "label": "mcp", "url": "https://crates.io/crates/codechisel-mcp" },
+        { "label": "cli", "url": "https://crates.io/crates/codechisel-cli" }
+      ]
+    },
+    {
+      "title": "DriftAnchor (Rust • NPM • PyPI • CLI)",
+      "title_en": "DriftAnchor (Rust • NPM • PyPI • CLI)",
+      "title_id": "DriftAnchor (Rust • NPM • PyPI • CLI)",
+      "description": "Multi-turn epistemic drift & session contamination guard with claim graph, source-authority ledger, and sycophancy audit for long-horizon AI agents.Tech Stack:Rust, Epistemic Guardrails, LLM Security, NPM, PyPI.",
+      "description_en": "Multi-turn epistemic drift & session contamination guard with claim graph, source-authority ledger, and sycophancy audit for long-horizon AI agents.Tech Stack:Rust, Epistemic Guardrails, LLM Security, NPM, PyPI.",
+      "description_id": "Penjaga multi-turn epistemic drift & kontaminasi sesi dengan claim graph, source-authority ledger, dan audit sycophancy untuk agen AI jangka panjang.Tech Stack:Rust, Epistemic Guardrails, LLM Security, NPM, PyPI.",
+      "link": "https://github.com/codesbykhairannoor/driftanchor",
+      "slug": "driftanchor-pkg",
+      "image": "/projects/logos/rust.svg",
+      "logo": "/projects/logos/rust.svg",
+      "live_url": "https://github.com/codesbykhairannoor/driftanchor",
+      "metric_key": "driftanchor",
+      "registries": [
+        { "label": "GitHub", "url": "https://github.com/codesbykhairannoor/driftanchor" },
+        { "label": "NPM", "url": "https://www.npmjs.com/package/driftanchor" },
+        { "label": "PyPI", "url": "https://pypi.org/project/driftanchor/" },
+        { "label": "core", "url": "https://crates.io/crates/driftanchor-core" },
+        { "label": "cli", "url": "https://crates.io/crates/driftanchor-cli" }
+      ]
+    },
+    {
+      "title": "HandleMyFile Engine v0.2.3 (Rust • WASM • NPM • PyPI)",
+      "title_en": "HandleMyFile Engine v0.2.3 (Rust • WASM • NPM • PyPI)",
+      "title_id": "HandleMyFile Engine v0.2.3 (Rust • WASM • NPM • PyPI)",
+      "description": "High-precision PDF to DOCX converter engine in Pure Rust, WebAssembly, Node.js, and Python for zero-egress document reconstruction.Tech Stack:Rust, WebAssembly, PDF-to-DOCX, NPM, PyPI.",
+      "description_en": "High-precision PDF to DOCX converter engine in Pure Rust, WebAssembly, Node.js, and Python for zero-egress document reconstruction.Tech Stack:Rust, WebAssembly, PDF-to-DOCX, NPM, PyPI.",
+      "description_id": "Engine konverter PDF ke DOCX presisi tinggi berbasis Pure Rust, WebAssembly, Node.js, dan Python untuk rekonstruksi dokumen zero-egress.Tech Stack:Rust, WebAssembly, PDF-to-DOCX, NPM, PyPI.",
+      "link": "https://github.com/codesbykhairannoor/handlemyfilewasm",
+      "slug": "handlemyfile-engine-pkg",
+      "image": "/projects/logos/handlemyfile.png",
+      "logo": "/projects/logos/handlemyfile.png",
+      "live_url": "https://github.com/codesbykhairannoor/handlemyfilewasm",
+      "metric_key": "handlemyfile",
+      "registries": [
+        { "label": "GitHub", "url": "https://github.com/codesbykhairannoor/handlemyfilewasm" },
+        { "label": "NPM", "url": "https://www.npmjs.com/package/handlemyfile" },
+        { "label": "PyPI", "url": "https://pypi.org/project/handlemyfile/" },
+        { "label": "Crates.io", "url": "https://crates.io/crates/handlemyfile" }
+      ]
     }
   ],
   "research": [

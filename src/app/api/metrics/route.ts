@@ -14,6 +14,181 @@ export interface PackageStats {
   dailyUniques: number;
 }
 
+interface PackageRegistryConfig {
+  npm?: string;
+  pypi?: string;
+  crates?: string[];
+  repo?: string;
+}
+
+const REGISTRY_CONFIG: Record<string, PackageRegistryConfig> = {
+  "zakat-mal": {
+    npm: "zakat-mal",
+    repo: "codesbykhairannoor/zakat-mal",
+  },
+  "pethertz": {
+    npm: "pethertz",
+    repo: "codesbykhairannoor/pethertz",
+  },
+  "smuggle-shield": {
+    npm: "smuggle-shield",
+    repo: "codesbykhairannoor/smuggle-shield",
+  },
+  "dualtrust": {
+    pypi: "dualtrust",
+    repo: "codesbykhairannoor/dual-trust",
+  },
+  "corvin": {
+    pypi: "corvin",
+    repo: "codesbykhairannoor/corvin",
+  },
+  "capybala": {
+    pypi: "capybala",
+    repo: "codesbykhairannoor/capybala",
+  },
+  "codechisel": {
+    npm: "codechisel",
+    pypi: "codechisel",
+    crates: ["codechisel-core", "codechisel-index", "codechisel-mcp", "codechisel-cli"],
+    repo: "codesbykhairannoor/codechisel",
+  },
+  "driftanchor": {
+    npm: "driftanchor",
+    pypi: "driftanchor",
+    crates: ["driftanchor-core", "driftanchor-cli"],
+    repo: "codesbykhairannoor/driftanchor",
+  },
+  "handlemyfile": {
+    npm: "handlemyfile",
+    pypi: "handlemyfile",
+    crates: ["handlemyfile"],
+    repo: "codesbykhairannoor/handlemyfilewasm",
+  },
+};
+
+async function fetchNpmDownloads(pkg: string, today: string) {
+  let weekly = 0;
+  let total = 0;
+  let dailyDownloads = 0;
+  let yesterdayDownloads = 0;
+  let ok = false;
+
+  try {
+    const [resRange, resTotal] = await Promise.all([
+      fetch(`https://api.npmjs.org/downloads/range/last-week/${pkg}`, {
+        next: { revalidate: 43200 },
+      }),
+      fetch(`https://api.npmjs.org/downloads/point/2024-01-01:${today}/${pkg}`, {
+        next: { revalidate: 43200 },
+      }),
+    ]);
+
+    if (resRange.ok) {
+      ok = true;
+      const dataRange = await resRange.json();
+      const days = dataRange?.downloads;
+      if (Array.isArray(days) && days.length > 0) {
+        const last = days[days.length - 1];
+        const prev = days[days.length - 2];
+        if (typeof last?.downloads === "number") {
+          dailyDownloads = last.downloads;
+        }
+        if (typeof prev?.downloads === "number") {
+          yesterdayDownloads = prev.downloads;
+        }
+        weekly = days.reduce((sum: number, d: { downloads?: number }) => sum + (d.downloads || 0), 0);
+      }
+    } else if (resRange.status === 404) {
+      // Newly published npm package with no download history yet
+      ok = true;
+    }
+
+    if (resTotal.ok) {
+      ok = true;
+      const dataTotal = await resTotal.json();
+      if (typeof dataTotal.downloads === "number") {
+        total = dataTotal.downloads;
+      }
+    } else if (resTotal.status === 404) {
+      ok = true;
+    }
+  } catch {
+    // Handled by caller fallback
+  }
+
+  return { ok, weekly, total, dailyDownloads, yesterdayDownloads };
+}
+
+async function fetchPypiDownloads(pkg: string) {
+  let weekly = 0;
+  let total = 0;
+  let dailyDownloads = 0;
+  let ok = false;
+
+  try {
+    const [resRecent, resOverall] = await Promise.all([
+      fetch(`https://pypistats.org/api/packages/${pkg}/recent`, {
+        next: { revalidate: 43200 },
+      }),
+      fetch(`https://pypistats.org/api/packages/${pkg}/overall`, {
+        next: { revalidate: 43200 },
+      }),
+    ]);
+
+    if (resRecent.ok) {
+      ok = true;
+      const dataRecent = await resRecent.json();
+      const lastDay = dataRecent?.data?.last_day;
+      const lastWeek = dataRecent?.data?.last_week;
+      if (typeof lastDay === "number") {
+        dailyDownloads = lastDay;
+      }
+      if (typeof lastWeek === "number") {
+        weekly = lastWeek;
+      }
+    }
+
+    if (resOverall.ok) {
+      ok = true;
+      const dataOverall = await resOverall.json();
+      const items = dataOverall?.data;
+      if (Array.isArray(items)) {
+        const sumWithoutMirrors = items
+          .filter((it: { category?: string }) => it.category === "without_mirrors")
+          .reduce((acc: number, it: { downloads?: number }) => acc + (it.downloads || 0), 0);
+        if (sumWithoutMirrors > 0) {
+          total = sumWithoutMirrors;
+        }
+      }
+    }
+  } catch {
+    // Handled by caller fallback
+  }
+
+  return { ok, weekly, total, dailyDownloads };
+}
+
+async function fetchCrateDownloads(crateName: string) {
+  try {
+    const res = await fetch(`https://crates.io/api/v1/crates/${crateName}`, {
+      headers: {
+        "User-Agent": "Khairan-Portfolio-Metrics/1.0 (https://github.com/codesbykhairannoor)",
+      },
+      next: { revalidate: 43200 },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const downloads = data?.crate?.downloads;
+      if (typeof downloads === "number") {
+        return { ok: true, total: downloads };
+      }
+    }
+  } catch {
+    // Handled by caller fallback
+  }
+  return { ok: false, total: 0 };
+}
+
 export async function GET() {
   const today = new Date().toISOString().split("T")[0];
   const ghToken = process.env.GITHUB_TOKEN;
@@ -86,116 +261,102 @@ export async function GET() {
       yesterdayClones: 48,
       dailyUniques: 7,
     },
-  };
-
-  const repoMap: Record<string, string> = {
-    "zakat-mal": "codesbykhairannoor/zakat-mal",
-    "pethertz": "codesbykhairannoor/pethertz",
-    "smuggle-shield": "codesbykhairannoor/smuggle-shield",
-    "dualtrust": "codesbykhairannoor/dual-trust",
-    "corvin": "codesbykhairannoor/corvin",
-    "capybala": "codesbykhairannoor/capybala",
+    "codechisel": {
+      weekly: 53,
+      total: 79,
+      dailyDownloads: 53,
+      yesterdayDownloads: 0,
+      clones: 0,
+      uniques: 0,
+      dailyClones: 0,
+      yesterdayClones: 0,
+      dailyUniques: 0,
+    },
+    "driftanchor": {
+      weekly: 52,
+      total: 60,
+      dailyDownloads: 52,
+      yesterdayDownloads: 0,
+      clones: 0,
+      uniques: 0,
+      dailyClones: 0,
+      yesterdayClones: 0,
+      dailyUniques: 0,
+    },
+    "handlemyfile": {
+      weekly: 179,
+      total: 1227,
+      dailyDownloads: 127,
+      yesterdayDownloads: 4,
+      clones: 0,
+      uniques: 0,
+      dailyClones: 0,
+      yesterdayClones: 0,
+      dailyUniques: 0,
+    },
   };
 
   const stats: Record<string, PackageStats> = Object.fromEntries(
     Object.entries(fallbacks).map(([k, v]) => [k, { ...v }])
   );
 
-  // 1. Fetch NPM Downloads (Daily Range & Total)
-  const npmPkgs = ["zakat-mal", "pethertz", "smuggle-shield"];
+  // 1. Fetch NPM, PyPI, and Crates.io Downloads per package
   await Promise.all(
-    npmPkgs.map(async (pkg) => {
-      try {
-        const [resRange, resTotal] = await Promise.all([
-          fetch(`https://api.npmjs.org/downloads/range/last-week/${pkg}`, {
-            next: { revalidate: 43200 },
-          }),
-          fetch(`https://api.npmjs.org/downloads/point/2024-01-01:${today}/${pkg}`, {
-            next: { revalidate: 43200 },
-          }),
-        ]);
+    Object.entries(REGISTRY_CONFIG).map(async ([key, cfg]) => {
+      const [npmRes, pypiRes, cratesRes] = await Promise.all([
+        cfg.npm ? fetchNpmDownloads(cfg.npm, today) : Promise.resolve(null),
+        cfg.pypi ? fetchPypiDownloads(cfg.pypi) : Promise.resolve(null),
+        cfg.crates && cfg.crates.length > 0
+          ? Promise.all(cfg.crates.map((c) => fetchCrateDownloads(c)))
+          : Promise.resolve([]),
+      ]);
 
-        if (resRange.ok) {
-          const dataRange = await resRange.json();
-          const days = dataRange?.downloads;
-          if (Array.isArray(days) && days.length > 0) {
-            const last = days[days.length - 1];
-            const prev = days[days.length - 2];
-            if (typeof last?.downloads === "number") {
-              stats[pkg].dailyDownloads = last.downloads;
-            }
-            if (typeof prev?.downloads === "number") {
-              stats[pkg].yesterdayDownloads = prev.downloads;
-            }
-            const weeklySum = days.reduce((sum: number, d: any) => sum + (d.downloads || 0), 0);
-            if (weeklySum > 0) {
-              stats[pkg].weekly = weeklySum;
-            }
-          }
-        }
+      const anySuccess =
+        Boolean(npmRes?.ok) ||
+        Boolean(pypiRes?.ok) ||
+        cratesRes.some((c) => c.ok);
 
-        if (resTotal.ok) {
-          const dataTotal = await resTotal.json();
-          if (typeof dataTotal.downloads === "number") {
-            stats[pkg].total = dataTotal.downloads;
-          }
-        }
-      } catch (err) {
-        // Fallback already assigned
+      if (!anySuccess) {
+        return; // Keep fallback
+      }
+
+      const liveTotal =
+        (npmRes?.ok ? npmRes.total : 0) +
+        (pypiRes?.ok ? pypiRes.total : 0) +
+        cratesRes.reduce((sum, c) => sum + (c.ok ? c.total : 0), 0);
+
+      const liveWeekly =
+        (npmRes?.ok ? npmRes.weekly : 0) +
+        (pypiRes?.ok ? pypiRes.weekly : 0);
+
+      const liveDaily =
+        (npmRes?.ok ? npmRes.dailyDownloads : 0) +
+        (pypiRes?.ok ? pypiRes.dailyDownloads : 0);
+
+      const liveYesterday = npmRes?.ok ? npmRes.yesterdayDownloads : stats[key].yesterdayDownloads;
+
+      if (liveTotal > 0) {
+        stats[key].total = liveTotal;
+      }
+      if (liveWeekly > 0) {
+        stats[key].weekly = liveWeekly;
+      }
+      if (liveDaily > 0) {
+        stats[key].dailyDownloads = liveDaily;
+      }
+      if (npmRes?.ok && npmRes.yesterdayDownloads > 0) {
+        stats[key].yesterdayDownloads = liveYesterday;
       }
     })
   );
 
-  // 2. Fetch PyPI Downloads (Recent Daily & Overall)
-  const pypiPkgs = ["dualtrust", "corvin", "capybala"];
-  await Promise.all(
-    pypiPkgs.map(async (pkg) => {
-      try {
-        const [resRecent, resOverall] = await Promise.all([
-          fetch(`https://pypistats.org/api/packages/${pkg}/recent`, {
-            next: { revalidate: 43200 },
-          }),
-          fetch(`https://pypistats.org/api/packages/${pkg}/overall`, {
-            next: { revalidate: 43200 },
-          }),
-        ]);
-
-        if (resRecent.ok) {
-          const dataRecent = await resRecent.json();
-          const lastDay = dataRecent?.data?.last_day;
-          const lastWeek = dataRecent?.data?.last_week;
-          if (typeof lastDay === "number") {
-            stats[pkg].dailyDownloads = lastDay;
-          }
-          if (typeof lastWeek === "number") {
-            stats[pkg].weekly = lastWeek;
-          }
-        }
-
-        if (resOverall.ok) {
-          const dataOverall = await resOverall.json();
-          const items = dataOverall?.data;
-          if (Array.isArray(items)) {
-            const sumWithoutMirrors = items
-              .filter((it: any) => it.category === "without_mirrors")
-              .reduce((acc: number, it: any) => acc + (it.downloads || 0), 0);
-            if (sumWithoutMirrors > 0) {
-              stats[pkg].total = sumWithoutMirrors;
-            }
-          }
-        }
-      } catch (err) {
-        // Fallback already assigned
-      }
-    })
-  );
-
-  // 3. Fetch GitHub Repository Clones (Daily & Total)
+  // 2. Fetch GitHub Repository Clones (Daily & Total)
   if (ghToken) {
     await Promise.all(
-      Object.entries(repoMap).map(async ([pkg, repo]) => {
+      Object.entries(REGISTRY_CONFIG).map(async ([pkg, cfg]) => {
+        if (!cfg.repo) return;
         try {
-          const res = await fetch(`https://api.github.com/repos/${repo}/traffic/clones`, {
+          const res = await fetch(`https://api.github.com/repos/${cfg.repo}/traffic/clones`, {
             headers: {
               Authorization: `Bearer ${ghToken}`,
               Accept: "application/vnd.github+json",
@@ -227,7 +388,7 @@ export async function GET() {
               }
             }
           }
-        } catch (err) {
+        } catch {
           // Fallback already assigned
         }
       })
@@ -256,7 +417,7 @@ export async function GET() {
       totalUniqueClones,
       todayClones,
       yesterdayClones,
-      packagesCount: 6,
+      packagesCount: Object.keys(stats).length,
       preprintsCount: 2,
     },
     packages: stats,
