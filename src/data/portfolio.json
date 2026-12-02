@@ -530,8 +530,8 @@
       "description_id": "Engine konverter PDF ke DOCX presisi tinggi berbasis Pure Rust, WebAssembly, Node.js, dan Python untuk rekonstruksi dokumen zero-egress.Tech Stack:Rust, WebAssembly, PDF-to-DOCX, NPM, PyPI.",
       "link": "https://github.com/codesbykhairannoor/handlemyfilewasm",
       "slug": "handlemyfile-engine-pkg",
-      "image": "/projects/logos/handlemyfile.png",
-      "logo": "/projects/logos/handlemyfile.png",
+      "image": "/projects/logos/rust.svg",
+      "logo": "/projects/logos/rust.svg",
       "live_url": "https://github.com/codesbykhairannoor/handlemyfilewasm",
       "metric_key": "handlemyfile",
       "registries": [
