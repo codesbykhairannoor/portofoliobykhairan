@@ -56,9 +56,9 @@ const TRANSLATIONS = {
     stat_2_val: "600 req/s",
     stat_2_title: "Peak Pipeline Throughput",
     stat_2_desc: "Production NLP classification & vetting pipeline handling large-scale throughput.",
-    stat_3_val: "100%",
+    stat_3_val: "94.5%",
     stat_3_title: "Classification Accuracy",
-    stat_3_desc: "Validated across 5,204 document samples, reducing cloud overhead by 63%.",
+    stat_3_desc: "Validated across 5,204 document samples across 40 classes, reducing cloud LLM costs by 75%.",
     classifications: "Classifications",
     main_vault: "Main Digital Vault",
     vault_desc: "Filter instantly through high-performance web products, scalable systems, or complete technical stacks.",
@@ -128,9 +128,9 @@ const TRANSLATIONS = {
     stat_2_val: "600 req/s",
     stat_2_title: "Throughput Pipeline Puncak",
     stat_2_desc: "Kinerja produksi pipeline NLP vetting yang menangani throughput skala tinggi.",
-    stat_3_val: "100%",
+    stat_3_val: "94.5%",
     stat_3_title: "Akurasi Klasifikasi",
-    stat_3_desc: "Tervalidasi pada 5.204 sampel dokumen dan memangkas biaya cloud hingga 63%.",
+    stat_3_desc: "Tervalidasi pada 5.204 sampel dokumen di 40 kelas dan memangkas biaya cloud LLM hingga 75%.",
     classifications: "Klasifikasi",
     main_vault: "Gudang Digital Utama",
     vault_desc: "Filter secara instan melalui sistem web berkinerja tinggi, arsitektur skalabel, atau tumpukan teknis lengkap.",
@@ -263,6 +263,33 @@ export default function Home() {
     setActiveTab(tab);
     setSearchQuery("");
   };
+
+  // Support deep links to specific portfolio tabs (e.g. /#ai, /#open-source, /#research, /#skills)
+  useEffect(() => {
+    const applyHashTab = () => {
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      const tabMap: Record<string, "website" | "open_source" | "research" | "ai" | "skills"> = {
+        ai: "ai",
+        data: "ai",
+        "open-source": "open_source",
+        open_source: "open_source",
+        packages: "open_source",
+        research: "research",
+        skills: "skills",
+        website: "website",
+      };
+      if (tabMap[hash]) {
+        setActiveTab(tabMap[hash]);
+        setTimeout(() => {
+          document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      }
+    };
+
+    applyHashTab();
+    window.addEventListener("hashchange", applyHashTab);
+    return () => window.removeEventListener("hashchange", applyHashTab);
+  }, []);
 
   // Sync language with localStorage on mount
   useEffect(() => {
@@ -755,8 +782,13 @@ export default function Home() {
           <h2 className="text-2xl md:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight">{TRANSLATIONS[lang].main_vault}</h2>
           <p className="text-[var(--text-muted)] text-[10px] md:text-sm mt-2 max-w-md leading-relaxed">{TRANSLATIONS[lang].vault_desc}</p>
 
-          {/* Live Registry Telemetry Badge */}
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3.5 sm:px-5 py-2.5 rounded-2xl sm:rounded-full glass-panel border border-teal-500/20 text-[11px] sm:text-xs text-[var(--text-secondary)] shadow-sm animate-fade-in max-w-full">
+          {/* Live Registry Telemetry Badge (clickable to open-source verification tab) */}
+          <button
+            type="button"
+            onClick={() => handleTabChange("open_source")}
+            title={lang === "id" ? "Klik untuk memverifikasi daftar paket & repositori GitHub" : "Click to verify published packages & GitHub repositories"}
+            className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3.5 sm:px-5 py-2.5 rounded-2xl sm:rounded-full glass-panel border border-teal-500/20 hover:border-teal-400/50 text-[11px] sm:text-xs text-[var(--text-secondary)] shadow-sm animate-fade-in max-w-full cursor-pointer transition-all hover:scale-[1.01]"
+          >
             <span className="flex items-center gap-1.5 font-bold text-teal-600 dark:text-[var(--neon-cyan)]">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               {TRANSLATIONS[lang].telemetry_live}
@@ -782,7 +814,7 @@ export default function Home() {
                 </span>
               )}
             </span>
-          </div>
+          </button>
 
           <div className="mt-8 flex flex-col md:flex-row items-center gap-5 w-full justify-center">
             {/* Category Toggle Tabs */}
@@ -1128,6 +1160,26 @@ export default function Home() {
                 <div className="flex-grow">
                   <p className="text-[10px] text-gray-500 uppercase tracking-widest font-extrabold mb-0.5">LinkedIn</p>
                   <p className="text-[var(--text-primary)] text-xs sm:text-sm font-bold">khairannoorfadhlillah</p>
+                </div>
+                <span className="text-[10px] font-black uppercase text-gray-500 group-hover:text-[#50FFD9] px-2 py-1 rounded bg-white/[0.03]">
+                  {TRANSLATIONS[lang].visit}
+                </span>
+              </a>
+
+              <a
+                href="https://github.com/codesbykhairannoor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 text-left p-3.5 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-[#50FFD9]/20 hover:bg-white/[0.02] transition-all group"
+              >
+                <span className="w-11 h-11 rounded-xl bg-white/[0.02] flex items-center justify-center border border-white/5 text-[#50FFD9] group-hover:scale-105 transition-all">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </span>
+                <div className="flex-grow">
+                  <p className="text-[10px] text-gray-500 uppercase tracking-widest font-extrabold mb-0.5">GitHub</p>
+                  <p className="text-[var(--text-primary)] text-xs sm:text-sm font-bold">codesbykhairannoor</p>
                 </div>
                 <span className="text-[10px] font-black uppercase text-gray-500 group-hover:text-[#50FFD9] px-2 py-1 rounded bg-white/[0.03]">
                   {TRANSLATIONS[lang].visit}

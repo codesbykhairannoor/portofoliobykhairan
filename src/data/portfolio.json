@@ -4,9 +4,9 @@
       "title": "Tranvas - Productivity OS Tracker",
       "title_en": "Tranvas - Productivity OS Tracker",
       "title_id": "Tranvas - Pelacak OS Produktivitas",
-      "description": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:NextJs, Golang, Tailwind CSS.",
-      "description_en": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:NextJs, Golang, Tailwind CSS.",
-      "description_id": "Platform pertumbuhan pribadi holistik yang mengintegrasikan pelacakan keuangan, kebiasaan atom, dan perencanaan terarah ke dalam pengalaman modern yang mulus.Tech Stack:NextJs, Golang, Tailwind CSS.",
+      "description": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:Next.js, Golang, Tailwind CSS.",
+      "description_en": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:Next.js, Golang, Tailwind CSS.",
+      "description_id": "Platform pertumbuhan pribadi holistik yang mengintegrasikan pelacakan keuangan, kebiasaan atom, dan perencanaan terarah ke dalam pengalaman modern yang mulus.Tech Stack:Next.js, Golang, Tailwind CSS.",
       "link": "/tranvas",
       "slug": "tranvas",
       "image": "/projects/tranvas-cover.png",
@@ -111,9 +111,9 @@
       "title": "Tranvas - Productivity OS Tracker",
       "title_en": "Tranvas - Productivity OS Tracker",
       "title_id": "Tranvas - Pelacak OS Produktivitas",
-      "description": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:NextJs, Golang, Tailwind CSS.",
-      "description_en": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:NextJs, Golang, Tailwind CSS.",
-      "description_id": "Platform pertumbuhan pribadi holistik yang mengintegrasikan pelacakan keuangan, kebiasaan atom, dan perencanaan terarah ke dalam pengalaman modern yang mulus.Tech Stack:NextJs, Golang, Tailwind CSS.",
+      "description": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:Next.js, Golang, Tailwind CSS.",
+      "description_en": "A holistic personal growth platform integrating finance tracking, atomic habits, and intentional planning into a seamless modern experience.Tech Stack:Next.js, Golang, Tailwind CSS.",
+      "description_id": "Platform pertumbuhan pribadi holistik yang mengintegrasikan pelacakan keuangan, kebiasaan atom, dan perencanaan terarah ke dalam pengalaman modern yang mulus.Tech Stack:Next.js, Golang, Tailwind CSS.",
       "link": "/tranvas",
       "slug": "tranvas",
       "image": "/projects/logos/tranvas.png",
@@ -229,9 +229,9 @@
       "title": "Production NLP Document Vetting Engine",
       "title_en": "Production NLP Document Vetting Engine",
       "title_id": "Engine Vetting Dokumen NLP Produksi",
-      "description": "High-throughput machine learning NLP classifier achieving 100% accuracy across 5,204 samples with 600 req/s peak performance and 63% reduced cloud cost.Tech Stack:Python, Scikit-Learn, TF-IDF, FastAPI, PostgreSQL.",
-      "description_en": "High-throughput machine learning NLP classifier achieving 100% accuracy across 5,204 samples with 600 req/s peak performance and 63% reduced cloud cost.Tech Stack:Python, Scikit-Learn, TF-IDF, FastAPI, PostgreSQL.",
-      "description_id": "Pengklasifikasi NLP machine learning berkinerja tinggi dengan akurasi 100% pada 5.204 sampel dokumen dan throughput puncak 600 req/detik, menghemat biaya cloud 63%.Tech Stack:Python, Scikit-Learn, TF-IDF, FastAPI, PostgreSQL.",
+      "description": "High-throughput machine learning NLP classifier achieving 94.5% accuracy across 5,204 samples (40 classes) with 600 req/s peak performance and 75% reduced cloud LLM cost.Tech Stack:Python, Scikit-Learn, TF-IDF, FastAPI, PostgreSQL.",
+      "description_en": "High-throughput machine learning NLP classifier achieving 94.5% accuracy across 5,204 samples (40 classes) with 600 req/s peak performance and 75% reduced cloud LLM cost.Tech Stack:Python, Scikit-Learn, TF-IDF, FastAPI, PostgreSQL.",
+      "description_id": "Pengklasifikasi NLP machine learning berkinerja tinggi dengan akurasi 94.5% pada 5.204 sampel dokumen (40 kelas) dan throughput puncak 600 req/detik, memangkas biaya cloud LLM hingga 75%.Tech Stack:Python, Scikit-Learn, TF-IDF, FastAPI, PostgreSQL.",
       "link": "#",
       "slug": "nlp-vetting-pipeline",
       "image": "/ai/workflow_maps_leadgen.png",
@@ -491,13 +491,34 @@
       "live_url": "https://github.com/codesbykhairannoor/codechisel",
       "metric_key": "codechisel",
       "registries": [
-        { "label": "GitHub", "url": "https://github.com/codesbykhairannoor/codechisel" },
-        { "label": "NPM", "url": "https://www.npmjs.com/package/codechisel" },
-        { "label": "PyPI", "url": "https://pypi.org/project/codechisel/" },
-        { "label": "core", "url": "https://crates.io/crates/codechisel-core" },
-        { "label": "index", "url": "https://crates.io/crates/codechisel-index" },
-        { "label": "mcp", "url": "https://crates.io/crates/codechisel-mcp" },
-        { "label": "cli", "url": "https://crates.io/crates/codechisel-cli" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/codesbykhairannoor/codechisel"
+        },
+        {
+          "label": "NPM",
+          "url": "https://www.npmjs.com/package/codechisel"
+        },
+        {
+          "label": "PyPI",
+          "url": "https://pypi.org/project/codechisel/"
+        },
+        {
+          "label": "core",
+          "url": "https://crates.io/crates/codechisel-core"
+        },
+        {
+          "label": "index",
+          "url": "https://crates.io/crates/codechisel-index"
+        },
+        {
+          "label": "mcp",
+          "url": "https://crates.io/crates/codechisel-mcp"
+        },
+        {
+          "label": "cli",
+          "url": "https://crates.io/crates/codechisel-cli"
+        }
       ]
     },
     {
@@ -514,11 +535,26 @@
       "live_url": "https://github.com/codesbykhairannoor/driftanchor",
       "metric_key": "driftanchor",
       "registries": [
-        { "label": "GitHub", "url": "https://github.com/codesbykhairannoor/driftanchor" },
-        { "label": "NPM", "url": "https://www.npmjs.com/package/driftanchor" },
-        { "label": "PyPI", "url": "https://pypi.org/project/driftanchor/" },
-        { "label": "core", "url": "https://crates.io/crates/driftanchor-core" },
-        { "label": "cli", "url": "https://crates.io/crates/driftanchor-cli" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/codesbykhairannoor/driftanchor"
+        },
+        {
+          "label": "NPM",
+          "url": "https://www.npmjs.com/package/driftanchor"
+        },
+        {
+          "label": "PyPI",
+          "url": "https://pypi.org/project/driftanchor/"
+        },
+        {
+          "label": "core",
+          "url": "https://crates.io/crates/driftanchor-core"
+        },
+        {
+          "label": "cli",
+          "url": "https://crates.io/crates/driftanchor-cli"
+        }
       ]
     },
     {
@@ -535,10 +571,22 @@
       "live_url": "https://github.com/codesbykhairannoor/handlemyfilewasm",
       "metric_key": "handlemyfile",
       "registries": [
-        { "label": "GitHub", "url": "https://github.com/codesbykhairannoor/handlemyfilewasm" },
-        { "label": "NPM", "url": "https://www.npmjs.com/package/handlemyfile" },
-        { "label": "PyPI", "url": "https://pypi.org/project/handlemyfile/" },
-        { "label": "Crates.io", "url": "https://crates.io/crates/handlemyfile" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/codesbykhairannoor/handlemyfilewasm"
+        },
+        {
+          "label": "NPM",
+          "url": "https://www.npmjs.com/package/handlemyfile"
+        },
+        {
+          "label": "PyPI",
+          "url": "https://pypi.org/project/handlemyfile/"
+        },
+        {
+          "label": "Crates.io",
+          "url": "https://crates.io/crates/handlemyfile"
+        }
       ]
     }
   ],
